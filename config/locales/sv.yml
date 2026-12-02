@@ -1,1 +1,330 @@
-{}
+attributes:
+  description: Beskrivning
+  id: ID
+  status: Status
+  title: Titel
+  role: Roll
+  role_list:
+    admin: administratör
+    manager: ansvarig
+    user: användare
+    voter:
+      one: röstberättigad
+      other: röstberättigade
+activemodel:
+  attributes:
+    "consultation/config":
+      ballot_list:
+        open: Öppen
+        secret: Hemlig
+      distribution_list:
+        manual: Manuell
+        email: E-post
+      mode_list:
+        synchronous: Synkron
+        asynchronous: Asynkron
+activerecord:
+  models:
+    consultation:
+      one: Omröstning
+      other: Omröstningar
+    option:
+      one: Alternativ
+      other: Alternativ
+    question:
+      one: Fråga
+      other: Frågor
+    event:
+      one: Evenemang
+      other: Evenemang
+    token:
+      one: Röstkod
+      other: Röstkoder
+  attributes:
+    consultation:
+      ballot: Röstsedel
+      description: Beskrivning
+      distribution: Utdelning
+      mode: Läge
+      status: Status
+      status_list:
+        draft: Utkast
+        opened: Öppen
+        closed: Stängd
+        archived: Arkiverad
+      title: Titel
+    event:
+      id: ID
+      status: Status
+      status_list:
+        opened: Öppen
+        closed: Stängd
+      title: Titel
+    option:
+      description: Beskrivning
+      value: Värde
+    question:
+      id: ID
+      description: Beskrivning
+      status: Status
+    question_group:
+      id: ID
+    user:
+      role: Roll
+    token:
+      role: Roll
+      tags: Etiketter
+application:
+  back: Tillbaka
+  cancel: Avbryt
+  confirm: Är du säker?
+  create: Skapa
+  edit: Redigera
+  email: E-post
+  delete: Ta bort
+  footer: Asembleo är ett projekt för fri programvara som utvecklas av Coopanio
+  log_in: Logga in
+  log_out: Logga ut
+  refresh: Uppdatera
+  save: Spara
+  sign_up: Registrera dig
+  upload: Ladda upp
+  yes: Ja
+  no: Nej
+  token:
+    exhausted: Förbrukad?
+application_mailer:
+  greeting: Hej
+  complimentary_close: |
+    Tack,
+    %{recipient}
+consultations:
+  consultation_token_created: '%{role} röstkod är <strong>%{token}</strong>.'
+  consultation_create: Skapa omröstning
+  consultation_created: Omröstningen har skapats.
+  consultation_draft: Omröstningen är fortfarande ett utkast.
+  consultation_finished: Du har besvarat alla frågor.
+  consultation_open: Omröstningen är öppen. Gå vidare och rösta genom att klicka
+    på Nästa.
+  consultation_archived: Omröstningen har arkiverats.
+  consultation_closed: Omröstningen är stängd.
+  consultation_deleted: Omröstningen har tagits bort.
+consultations_mailer:
+  default_tokens_email:
+    subject: Röstkoder skapade för %{consultation.title}
+    body: |
+      Följande röstkoder har skapats:
+errors:
+  bad_request: Felaktig begäran
+  you_can_only_choose_up_to: Du kan välja högst %{e_max_options} alternativ.
+  you_can_only_choose_up_to2: Du kan välja %{e_option_value} högst %{e_limit} 
+    gånger.
+  choose_a_valid_option: Välj ett giltigt alternativ.
+  you_already_voted_for_this: Du har redan röstat på den här frågan.
+  access_denied: Åtkomst nekad.
+  not_authorized: Du saknar behörighet.
+  invalid_parameters: Ogiltiga parametrar.
+  invalid_email: Ogiltig e-postadress.
+  invalid_identity: Ogiltig identitetshandling.
+events:
+  tokens_created_or_enabled: Röstkoder har skapats eller aktiverats.
+  token_already_issued: Röstkoden har redan utfärdats.
+  token_created: Röstkoden har skapats.
+  token_enabled_again: Röstkoden har aktiverats igen.
+  token_exists_and_enabled: Röstkoden finns och är aktiverad.
+  token_enabled: Röstkoden har aktiverats.
+  token_disabled: Röstkoden har inaktiverats.
+  token_add_admin: Lägg till administratör
+  token_bulk_creation: Masskapande
+  event_deleted: Evenemanget har tagits bort.
+  created_tokens: Skapade röstkoder
+options:
+  option_created: Alternativet har skapats.
+  option_updated: Alternativet har uppdaterats.
+  option_deleted: Alternativet har tagits bort.
+pages:
+  about:
+    title: Om Asembleo
+    body: |
+      <h1>Vad är Asembleo?</h1>
+      <p>Asembleo är en fri plattform med öppen källkod för omröstningar som hjälper
+        organisationer av alla storlekar att fatta demokratiska beslut på nätet. Med Asembleo
+        kan ni genomföra säkra och transparenta omröstningar, val och enkäter utan
+        tekniska kunskaper eller särskild expertis.</p>
+      <p>Plattformen har utformats med enkelhet, integritet och förtroende i åtanke.
+        Vi anser att alla ska kunna delta i den demokratiska processen. Därför har vi gjort
+        Asembleo tillgängligt för alla, oavsett tekniska färdigheter eller
+        budget.</p>
+      <h1>Huvudfunktioner</h1>
+      <p>Här är några av Asembleos viktigaste funktioner:</p>
+      <ul>
+        <li>
+          <p><strong>Säkra och transparenta omröstningar:</strong> Med Asembleo kan ni
+            säkerställa att valen genomförs korrekt och att varje röst är anonym och
+            skyddad mot manipulation.</p>
+        </li>
+        <li>
+          <p><strong>Enkel att använda:</strong> Plattformen är lättanvänd,
+            intuitiv och tillgänglig, så att alla enkelt kan delta i den
+            demokratiska processen.</p>
+        </li>
+        <li>
+          <p><strong>Integritet och dataskydd:</strong> Vi tar integritet på allvar
+            och samlar inte in personuppgifter. All information krypteras och
+            lagras säkert på våra servrar.</p>
+        </li>
+        <li>
+          <p><strong>Öppen källkod och gemenskapsdrivet:</strong> Asembleo är fri
+            programvara med öppen källkod. Alla kan bidra till utvecklingen och
+            förbättringarna. Vi tror på gemenskapsdriven programvara och
+            transparens i beslutsfattandet.</p>
+        </li>
+      </ul>
+      <h1>Varför välja Asembleo?</h1>
+      <p>Asembleo passar perfekt för organisationer som vill genomföra säkra
+        och transparenta omröstningar på nätet. Med vår plattform kan ni:</p>
+      <ul>
+        <li>
+          <p><strong>Spara tid och pengar:</strong> Med Asembleo blir det enkelt och
+            prisvärt att fatta demokratiska beslut utan dyr eller komplicerad
+            programvara.</p>
+        </li>
+        <li>
+          <p><strong>Engagera gemenskapen:</strong> Med Asembleo kan ni öka
+            engagemanget och deltagandet bland medlemmar och andra berörda, vilket
+            bidrar till mer demokratiska beslut.</p>
+        </li>
+        <li>
+          <p><strong>Skapa förtroende och transparens:</strong> Eftersom Asembleo har öppen källkod
+            och drivs av gemenskapen kan ni känna er trygga med att valprocessen och
+            resultatet är tillförlitliga.</p>
+        </li>
+      </ul>
+      <p>Välj Asembleo för en säker, lättanvänd och tillförlitlig omröstning.</p>
+question_groups:
+  group:
+    one: Grupp
+    other: Grupper
+  grouped_questions: Grupperade frågor
+  required_questions: Välj minst två frågor.
+questions:
+  question_closed: Frågan har stängts.
+  question_created: Frågan har skapats.
+  question_deleted: Frågan har tagits bort.
+  question_is_closed: Den här frågan är stängd.
+  question_opened: Frågan har öppnats.
+  question_results: Resultat
+  question_still_draft: Frågan är fortfarande ett utkast.
+  question_updated: Frågan har uppdaterats.
+  results_not_available: Resultat är inte tillgängliga medan frågan är öppen.
+  vote: Rösta
+sessions:
+  log_in_as_admin: Logga in som administratör
+  magic_link_sent: Ett e-postmeddelande med en inloggningslänk har skickats till
+    din e-postadress
+sessions_mailer:
+  magic_link_email:
+    subject: Ny omröstning
+    body: |
+      Du får det här meddelandet för att rösta. Klicka på länken nedan för att logga in:
+
+      %{magic_link_url}
+
+      Länken är giltig så länge omröstningen pågår.
+
+      Om länken inte fungerar kan du gå till %{root_url} och logga in med röstkoden %{token}.
+
+      Om du inte har begärt länken kan du ignorera det här meddelandet.
+  user_magic_link_email:
+    subject: Inloggningslänk
+    body: |
+      Du får det här meddelandet för att logga in. Klicka på länken nedan:
+
+      %{magic_link_url}
+
+      Om du inte har begärt länken kan du ignorera det här meddelandet.
+stats:
+  title: Statistik
+  census: Röstlängd
+  participants: Deltagare
+users:
+  user_approved: Kontot har godkänts.
+  user_created: Begäran om att skapa ett konto har registrerats. Om uppgifterna 
+    stämmer får du ett e-postmeddelande för att bekräfta begäran.
+  user_confirmed: Kontot har bekräftats. Du får ett e-postmeddelande när 
+    administratörerna har godkänt det.
+  voter_sign_up: Registrera dig som röstande
+users_mailer:
+  approval_email:
+    subject: Godkänn begäran om att skapa konto
+    body: |
+      Du får det här meddelandet för att godkänna ett nytt konto. Kontrollera uppgifterna och klicka på länken nedan för att godkänna kontot.
+
+      - Identitetshandling: %{nid}
+      - E-postadress: %{email}
+
+      Godkänn: %{approval_url}
+  confirmation_email:
+    subject: Bekräfta din begäran om att skapa konto
+    body: |
+      Du får det här meddelandet för att bekräfta ditt nya konto. Klicka på länken nedan för att bekräfta:
+
+      %{confirmation_url}
+  welcome_email:
+    subject: Välkommen
+    body: |
+      Ditt konto har godkänts. Du kan logga in och delta via länken nedan:
+
+      %{magic_link_url}
+
+      Om du inte har begärt länken kan du ignorera det här meddelandet.
+votes:
+  required_cast: Rösta på varje fråga.
+  casted: Din röst har registrerats. Gå vidare till nästa fråga.
+  fingerprint: Ditt röstfingeravtryck är %{fingerprint}
+helpers:
+  label:
+    consultation:
+      ballot: Röstsedel
+      description: Beskrivning
+      mode: Läge
+      status: Status
+      title: Titel
+    event:
+      aliased: Använd värden som alias
+      send: Skicka inloggningslänkar
+      status: Status
+      title: Titel
+      tokens: Lista över röstkoder som ska skapas
+      hints:
+        aliased: Värdena används som alias för röstkoderna. Då kan användare 
+          logga in med sitt alias.
+        send: Värdena måste vara e-postadresser för att personliga 
+          inloggningslänkar till omröstningen ska kunna skickas. Röstkoderna 
+          skapas utan att de kopplas till e-postadresserna. En ny 
+          inloggningslänk skickas inte till adresser som redan är kända.
+        email_value: Om värdet är en giltig e-postadress skickas en 
+          inloggningslänk.
+        value: Ett värde per rad.
+    option:
+      value: Internt värde
+      main: Huvudalternativ
+    question:
+      description: Beskrivning
+      max_options: Maximalt antal alternativ
+    question_group:
+      description: Beskrivning
+    session:
+      identifier: Identifierare
+      password: Lösenord
+    user:
+      email: E-post
+      nid: Identitetshandling
+  events_helper:
+    open: Öppen
+    close: Stäng
+    disable: Inaktivera
+    enable: Aktivera
+interactors:
+  create_consultation:
+    default: Standard
