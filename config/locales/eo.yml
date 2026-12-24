@@ -1,1 +1,109 @@
-{}
+attributes:
+  description: Priskribo
+  id: ID
+  status: Stato
+  title: Titolo
+  role: Rolo
+  role_list:
+    admin: Administranto
+    manager: direktoro
+    user: uzanto
+    voter:
+      one: voĉdonanto
+      other: voĉdonantoj
+activemodel:
+  attributes:
+    "consultation/config":
+      ballot_list:
+        open: Aperta
+        secret: Sekreto
+      distribution_list:
+        manual: Mane
+        email: Retpoŝto
+      mode_list:
+        synchronous: Sinkrona
+        asynchronous: Nesinkrona
+activerecord:
+  models:
+    consultation:
+      one: Informmendo
+      other: Informmendoj
+    option:
+      one: Agordo
+      other: Agordoj
+    question:
+      one: Demando
+      other: Demandoj
+    event:
+      one: Okazo
+      other: Okazoj
+    token:
+      one: Ĵetono
+      other: Ĵetonoj
+  attributes:
+    consultation:
+      ballot: Balotilo
+      description: Priskribo
+      distribution: Distribuo
+      mode: Reĝimo
+      status: Stato
+      status_list:
+        draft: Malneto
+        opened: Aperta
+        closed: Fermita
+        archived: Arkivita
+      title: Titolo
+    event:
+      id: ID
+      status: Stato
+      status_list:
+        opened: Aperta
+        closed: Fermita
+      title: Titolo
+    option:
+      description: Priskribo
+      value: Valoro
+    question:
+      id: ID
+      description: Priskribo
+      status: Stato
+    question_group:
+      id: ID
+    user:
+      role: Rolo
+    token:
+      role: Rolo
+      tags: Etikedoj
+application:
+  back: Malantaŭn
+  cancel: Nuligu
+  confirm: Vi estas certita?
+  create: Kreu
+  edit: Redaktu
+  email: Retpoŝto
+  delete: Forigu
+  footer: Asembleo estas libera softvara projekto disvolvadita je Coopanio
+  log_in: Ensaluti
+  log_out: Malensaluti
+  refresh: Ĝisdatigu
+  save: Konservu
+  sign_up: Aliĝi
+  upload: Alŝutu
+  yes: Jes
+  no: Ne
+  token:
+    exhausted: Lacega?
+application_mailer:
+  greeting: Saluton
+  complimentary_close: |
+    Dankon,
+    %{recipient}
+consultations:
+  consultation_token_created: La ĵetono de «%{role}» estas 
+    <strong>%{token}</strong>.
+  consultation_create: Kreu konsultadon
+  consultation_created: Konsultado kreita.
+  consultation_draft: La konsultado estas ankoraŭ malneta.
+  consultation_finished: Vi respondis al ĉiuj demandoj.
+  consultation_open: La konsultado estas malfermita. Bonvolu baloti per klako 
+    sur «Sekva».
